@@ -14,9 +14,36 @@ public class Lab11_Tests {
     public void test1() {
         Lab11_Thread threadA = new Lab11_Thread("A1", 100);
         Lab11_Thread threadB = new Lab11_Thread("B1", 100);
+        threadA.setData(new ArrayList()); 
 
         threadA.start();
         threadB.start();
+
+        try {
+            threadA.join();
+            threadB.join(); 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        ArrayList data = threadA.getData(); 
+        int countA = 0; 
+        int countB = 0; 
+
+        for(Object item : data) {
+            String s = (String) item; 
+            if(s.startsWith("A1")) {
+                countA++; 
+            }
+
+            if(s.startsWith("B1")) {
+                countB++; 
+            }
+        }
+
+        assertEquals(200, data.size());
+        assertEquals(100, countA); 
+        assertEquals(100, countB); 
 
     }
 
@@ -29,6 +56,8 @@ public class Lab11_Tests {
         Lab11_Thread threadA = new Lab11_Thread("A2", 500);
         Lab11_Thread threadB = new Lab11_Thread("B2", 500);
 
+        threadA.setData(new ArrayList());
+
         threadA.start();
         threadB.start();
         try {
@@ -37,6 +66,15 @@ public class Lab11_Tests {
             e.printStackTrace();
         }
 
+        ArrayList data = threadA.getData(); 
+        assertEquals(true, data.size() >= 10);
+
+        try {
+           threadA.join(); 
+           threadB.join();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /*
@@ -47,6 +85,7 @@ public class Lab11_Tests {
     public void test3() {
         Lab11_Thread threadA = new Lab11_Thread("A3", 10);
         Lab11_Thread threadB = new Lab11_Thread("B3", 10);
+        threadA.setData(new ArrayList());
 
         threadA.start();
         
@@ -57,5 +96,23 @@ public class Lab11_Tests {
         }
         
         threadB.start();
+
+        try {
+            threadB.join(); 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        ArrayList data = threadA.getData(); 
+
+        assertEquals(20, data.size());
+
+        for(int i = 0; i < 10; i++) {
+            assertEquals("A3 " + i, data.get(i)); 
+        }
+
+        for(int i = 0; i < 10; i++) {
+            assertEquals("B3 " + i, data.get(i + 10)); 
+        }
     }
 }
